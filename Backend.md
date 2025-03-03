@@ -128,7 +128,6 @@ The following student properties are necessary:
 - Phone
 - Tuition information (hashmap linking an academic semester to paid tuition)
 - List of registered courses
-- List of registered subjects
 - Record of academic performance (list of courses enrolled and achieved grades)
 - Academic level (undergraduate, graduate, Ph.D.)
   - Thesis title (Ph.D. students only)
