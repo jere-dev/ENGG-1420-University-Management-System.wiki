@@ -20,11 +20,67 @@ While the full database is retrieved from and written to the attached UMS.xlsx f
 - [Events](#events)
   - [Event](#event)
 
+---
 ## Subjects
 
+### Subject
+
+A subject is a generalized field of research (e.g. biology, philosophy, visual arts). Each subject contains:
+- A name and code;
+- A list of courses linked to the subject.
+
+**Declaration**
+
+```java
+public class Subject {...}
+```
+
+**Methods**
+
+| Type and Modifier | Method Name             | Description                                                                    |
+|-------------------|-------------------------|--------------------------------------------------------------------------------|
+| `public String`   | `getName()`             | The name of the subject.                                                       |
+| `public void`     | `setName(String)`       | Sets the name of the subject.                                                  |
+| `public Course[]` | `getCourses()`          | A list of courses under the subject.                                           |
+| `public boolean`  | `removeCourses(Course)` | Removes the course. Returns `true` if the course was found, `false` otherwise. |
+
+### SubjectManager
+
+...
 
 ---
 ## Courses
+
+### Course
+
+A "course" is a one-semester class with a standardized curriculum where students attend weekly lectures and take a final exam. 
+Under a subject, multiple courses exist to distinguish themselves both by curriculum via **_course code_** (e.g. introductory vs. advanced) and by
+schedule via **_section number_** (e.g. lecture time and location).
+
+A course has the following properties:
+- **Name** of the course
+- Curriculum-specifying **course code**
+- Class-specifying **section number**
+- Linked **subject**
+- Teaching **professor**
+- Class **capacity**
+- Weekly **lecture time**
+- Scheduled **exam date/time**
+- Teaching **location**
+
+**Declaration**
+
+```java
+public class Course {...}
+```
+
+**Methods**
+
+...
+
+### CourseManager
+
+...
 
 ---
 ## Students
@@ -32,26 +88,34 @@ While the full database is retrieved from and written to the attached UMS.xlsx f
 ### Academic Record
 
 The academic record of a student will remain with them throughout their existence inside the UMS. A recording of the student's grade contains:
-- Course name and code
+- Course name, code, section number, and teaching professor
 - Course's subject name and code
 - Grade achieved
+
+**Declaration**
 
 ```java
 public class GradeRecord {...}
 ```
 
-| Type and Modifier | Method Name             | Description                          |
-|-------------------|-------------------------|--------------------------------------|
-| `public String`   | `getCourseName()`       | The name of the course.              |
-| `public void`     | `setCourseName(String)` | Sets the name of the course.         |
-| `public int`      | `getCourseCode()`       | The course code.                     |
-| `public void`     | `setCourseCode(int)`    | Sets the course code.                |
-| `public String`   | `getSbjName()`          | The subject name of the course.      |
-| `public void`     | `setSbjName(String)`    | Sets the subject name of the course. |
-| `public int`      | `getSbjCode()`          | The subject code of the course.      |
-| `public void`     | `setSbjCode(int)`       | Sets the subject code of the course. |
-| `public double`   | `getGrade()`            | The course grade.                    |
-| `public void`     | `setGrade(double)`      | Sets the course grade.               |               
+**Methods**
+
+| Type and Modifier | Method Name             | Description                                      |
+|-------------------|-------------------------|--------------------------------------------------|
+| `public String`   | `getCourseName()`       | The name of the course.                          |
+| `public void`     | `setCourseName(String)` | Sets the name of the course.                     |
+| `public int`      | `getCourseCode()`       | The course code.                                 |
+| `public void`     | `setCourseCode(int)`    | Sets the course code.                            |
+| `public int`      | `getSection()`          | The course section number.                       |
+| `public void`     | `setSection()`          | Sets the course section number.                  |
+| `public String`   | `getProf()`             | The name of the professor who taught the course. |
+| `public void`     | `setProf()`             | Sets the name of the professor.                  |
+| `public String`   | `getSbjName()`          | The subject name of the course.                  |
+| `public void`     | `setSbjName(String)`    | Sets the subject name of the course.             |
+| `public int`      | `getSbjCode()`          | The subject code of the course.                  |
+| `public void`     | `setSbjCode(int)`       | Sets the subject code of the course.             |
+| `public double`   | `getGrade()`            | The course grade.                                |
+| `public void`     | `setGrade(double)`      | Sets the course grade.                           |               
 
 ### Student
 
@@ -113,9 +177,9 @@ public class Student {
 | `public Hashmap<String, Double>` | `tuitionList()`              | Retrieves all tuition information linked based on the semester name.      |
 | `public void`                    | `setTuition(String, double)` | Adds or replaces a tuition entry based on the semester.                   |
 | `public void `                   | `deleteTuition(String)`      | Deletes a tuition entry based on the semester.                            |
-| `public Course[]`                | `registeredCourses()`        | A list of the student's registered courses.                               |
-| `public void`                    | `registerCourse(Course)`     | Registers a course to the student.                                        |
-| `public void`                    | `deregisterCourse(Course)`   | De-registers a course to the student.                                     |      
+| `public Course[]`                | `getCourses()`               | A list of the student's registered courses.                               |
+| `public void`                    | `enroll(Course)`             | Enrolls the student to a course.                                          |
+| `public void`                    | `unenroll(Course)`           | Un-enrolls the student to a course.                                       |      
 | `public String`                  | `getAcademicLevel()`         | The student's academic level (`"Undergraduate"`, `"Graduate"`, `"Ph.D."`) |
 | `public void`                    | `setAcademicLevel(String)`   | Sets the student's academic level.                                        |
 | `public String`                  | `getThesis()`                | The student's thesis title if the student is attaining a Ph. D.           |
@@ -124,10 +188,13 @@ public class Student {
 | `public void`                    | `setProgress(double)`        | Sets the program progress of the student.                                 |
 | `public boolean`                 | `isPassword(String)`         | Checks against the student's password.                                    |
 | `public void`                    | `setPassword(String)`        | Sets the student's password.                                              |
+| `public GradeRecord[]`           | `records()`                  | A list representing the student's academic records.                       |
+| `public void`                    | `addRecord()`                |                                                                           |
 
 ### Student Manager
 
-The student manager is a bridge between the UMS.xlsx database file and the front-end user interface. The information of every student can be retrieved and modified here, which also makes such changes to the .xlsx file.
+The student manager is a bridge between the UMS.xlsx database file and the front-end user interface. 
+The information of every student can be retrieved and modified here, which also makes such changes to the .xlsx file.
 
 **Declaration**
 
@@ -221,7 +288,7 @@ public class ProfManager{...}
 
 ### Event
 
-An event can be a seminar, workshop, conference, etc. Events have the following properties:
+Examples of an event include seminars and workshops. Any student or faculty member can register for events. Events have the following properties:
 - Name
 - Identification code
 - Description
