@@ -2,7 +2,7 @@
 
 The GUI interface must consist of a total of at least **21** different pages that present the user/admin with varying information based on their choosing. While students and faculty members can (mostly) only read information, administrators require an application that can handle creating, editing and deleting subjects, courses, students, faculty, and so on.
 
-**THIS IS NOT FINAL DOCUMENTATION.**
+**THIS IS NOT FINALIZED DOCUMENTATION.** Some pages 
 
 ## Table of Contents
 
@@ -160,7 +160,7 @@ A list of the courses that the faculty member teaches.
 ```
 Follows from: Course List (Faculty)
 Type: faculty
-Goes to: Student Profile (Faculty)
+Goes to: none
 ```
 A window displaying:
 - The course's name and code;
@@ -171,8 +171,7 @@ A window displaying:
 Extends [Course List (Student)](#course-list-student) with a scrollable list of enrolled students. Each student entry contains:
 - First and last name;
 - Student ID;
-- Current course grade;
-- A button that brings the user to the student's profile.
+- Current course grade.
 
 ### Course Manager (Admin)
 
@@ -240,10 +239,50 @@ A profile to display the student's following personal and academic information.
 
 Inside this page, the user can edit their password and replace their profile photo.
 
+### Tuition List
+
+```
+Follows from: Student Profile (Student)
+Type: student
+Goes to: none
+```
+
+A list of all academic semesters where the student has paid tuition, sorted ascending by most recent.
+- Academic semester
+- Tuition paid
+
+### Past Grades
+
+```
+Follows from: Student Profile (Student)
+Type: student
+Goes to: none
+```
+
+A list of past grades achieved in courses by the student. Since courses can be removed or edited and the record cannot, all information is stored in simple terms.
+- Course name, code and section number;
+- Course's subject name and code;
+- Professor's name;
+- Achieved grade.
+
+### Student List (Faculty)
+
+```
+Follows from: Dashboard
+Type: faculty
+Goes to: none
+```
+
+A list of all students enrolled in the professor's courses with basic academic information. Each entry contains:
+- ID number;
+- First and last name;
+- Course code(s) and associated grade(s).
+
+<!---
 ### Student Profile (Faculty)
 
 ```
-Follows from: Course List (Faculty)
+Follows from: Student List (Faculty)
 Type: faculty
 Goes to: none
 ```
@@ -258,15 +297,178 @@ Basic academic profile of a student meant for a faculty user.
   - Course code
   - Section number
   - Grade
+-->
 
 ### Student Manager (Admin)
 
+```
+Follows from: Dashboard
+Type: admin
+Goes to: Student Editor
+```
 
+A list of all students as well as a search function.
+- First and last name
+- Academic level
+- Student ID
+- Edit student button
+A button opens up [Student Editor](#student-editor) to create a new student from scratch.
+
+### Student Editor
+
+```
+Follows from: Student Manager (Admin)
+Type: admin
+Goes to: none
+```
+
+An administrator has full edit access to a student's properties:
+- First and last name
+- Academic level and thesis title (if applicable)
+- _Student ID *_
+- Profile photo
+- Address, email address, **password** and phone number
+- List of past tuition information
+  - Academic semester
+  - Tuition paid
+- List of past course grades (academic record)
+  - Course's name, code and section number
+  - Course's subject name and code
+  - Professor name
+  - Grade achieved
+- List of current course grades (enrolled)
+  - Course name, code, and section number
+  - Grade achieved
+
+Admin also has a button to delete the student's record from this window.  
+_* Unsure if the student ID is necessarily editable by administrators._
 
 ---
 ## Faculty
 
+### Faculty List (Student)
 
+```
+Follow from: Dashboard
+Type: student
+Goes to: none
+```
+
+Students get to view a list of every professor in their enrolled courses.
+- Name
+- Research interest
+- Course(s) taught (specific to student's enrolled courses)
+- Email
+- Office location
+
+### Faculty Profile (Faculty)
+
+``` 
+Follows from: Dashboard
+Type: faculty
+Goes to: none
+```
+
+Faculty user being able to view their information and change their profile photo/password.
+- Name
+- Degree
+- Research interest
+- List of courses offered
+- Email
+- Office location
+- Profile photo
+- Password
+
+### Faculty Manager (Admin)
+
+```
+Follows from: Dashboard
+Type: admin
+Goes to: Faculty Editor
+```
+
+A list of basic faculty information as well as a search function. A button leads to creating a new professor profile in [Faculty Editor](#faculty-editor).
+- Name
+- Degree
+- Research interest
+- Edit button
+
+### Faculty Editor
+
+```
+Follows from: Faculty Manager (Admin)
+Type: admin
+Goes to: none
+```
+
+An information editor menu to edit or delete a faculty profile. The following properties can be changed:
+- Name
+- Degree
+- Research interest
+- List of courses offered
+- Email
+- Office location
+- Profile photo
+- Password
 
 ---
 ## Events
+
+### Event List (Read-Only)
+
+```
+Follows from: Dashboard
+Type: student, faculty
+Goes to: Event Calendar (Read-Only), Event Details
+```
+
+
+
+### Event Calendar (Read-Only)
+
+```
+Follows from: Event List (Read-Only)
+Type: student, faculty
+Goes to: Event List (Read-Only), Event Details
+```
+
+
+
+### Event Details
+
+```
+Follows from: Event List (Read-Only), Event Calendar (Read-Only)
+Type: student, faculty
+Goes to: none
+```
+
+
+
+### Event Manager (Admin)
+
+```
+Follows from: Dashboard
+Type: admin
+Goes to: Event Calendar (Admin), Event Editor
+```
+
+
+
+### Event Calendar (Admin)
+
+```
+Follows from: Event Manager (Admin)
+Type: admin
+Goes to: Event Manager (Admin), Event Editor
+```
+
+
+
+### Event Editor
+
+```
+Follows from: Event Manager (Admin), Event Calendar (Admin)
+Type: admin
+Goes to: none
+```
+
