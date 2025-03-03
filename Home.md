@@ -5,8 +5,8 @@ front-end interface, and unlinked FXML files. It outlines the core components, i
 database integration, user authentication, and administrative controls.
 
 - **Initial Planning Documents**
-  - Back-end
-  - Front-end
+  - [Back-end](Backend.md)
+  - [Front-end](Frontend.md)
 - **Progress Reports**
   - [February 2, 2025](progress/feb25_pr)
 - **To-Do Reports**
